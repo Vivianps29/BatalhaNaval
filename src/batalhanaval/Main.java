@@ -19,9 +19,7 @@ package batalhanaval;
  contratorpedeiros (três quadrados) e submarinos (dois quadrados).
  Vale notar que os quadrados que compõem um navio devem estar conectados e em fila reta.
  *******************************************************************************/
-import org.example.*;
-import org.example.ui.Terminal;
-
+import batalhanaval.ui.TelaJogo;
 import java.util.Random;
 
 public class Main
@@ -36,15 +34,17 @@ public class Main
 
     public final static int NLINHAS_TABULEIRO = 10;
     public final static int NCOLUNAS_TABULEIRO = 10;
+    public static int maxJogadas = 10; //Não é final porque pode mudar pelo argumento.
 
     public static Jogador jogador1;
     public static Jogador jogador2;
 
     static void main(String[] args) {
         try {
+            if (args.length > 0)
+                maxJogadas = Integer.parseInt(args[0]);
             inicializaJogo();
-            Terminal.mostraTabuleiro(jogador1);
-            Terminal.mostraTabuleiro(jogador2);
+            new TelaJogo();  // provisória: fechamos quando criarmos a TelaJogo
         } catch (NumberFormatException nfe) {
             System.err.println("Erro ao inicializar o jogo: " + nfe.getMessage());
         }
@@ -128,5 +128,36 @@ public class Main
         return true;
     }
 
-}
+    // Jogada do humano: atira no tabuleiro do computador
+    public static boolean jogadaHumano(int linha, int coluna) {
+        boolean acertou = jogador2.getTabuleiro().atira(linha, coluna) != null;
+        jogador1.registraJogada(acertou);
+        return acertou;
+    }
 
+    // Jogada do computador: sorteia uma posição ainda não jogada no seu tabuleiro
+    public static void jogadaComputador() {
+        Random random = new Random();
+        Tabuleiro tabuleiro = jogador1.getTabuleiro();
+        int linha, coluna;
+        do {
+            linha = random.nextInt(NLINHAS_TABULEIRO);
+            coluna = random.nextInt(NCOLUNAS_TABULEIRO);
+        } while (tabuleiro.jaFoiJogada(linha, coluna));
+        jogador2.registraJogada(tabuleiro.atira(linha, coluna) != null);
+    }
+
+    // O jogo acaba quando os dois chegam ao máximo de jogadas
+    public static boolean fimDeJogo() {
+        return jogador1.getJogadas() >= maxJogadas
+                && jogador2.getJogadas() >= maxJogadas;
+    }
+
+    // Quem acertou mais ganha; null = empate
+    public static Jogador getVencedor() {
+        if (jogador1.getScore() > jogador2.getScore()) return jogador1;
+        if (jogador2.getScore() > jogador1.getScore()) return jogador2;
+        return null;
+    }
+
+}
