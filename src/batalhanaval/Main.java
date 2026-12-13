@@ -41,12 +41,16 @@ public class Main
 
     static void main(String[] args) {
         try {
-            if (args.length > 0)
+            if (args.length > 0) {
                 maxJogadas = Integer.parseInt(args[0]);
+                if (maxJogadas < 1 || maxJogadas > NLINHAS_TABULEIRO * NCOLUNAS_TABULEIRO)
+                    throw new IllegalArgumentException("O número de jogadas deve ser entre 1 e "
+                            + (NLINHAS_TABULEIRO * NCOLUNAS_TABULEIRO));
+            }
             inicializaJogo();
             new TelaJogo();  // provisória: fechamos quando criarmos a TelaJogo
-        } catch (NumberFormatException nfe) {
-            System.err.println("Erro ao inicializar o jogo: " + nfe.getMessage());
+        } catch (IllegalArgumentException iae) {
+            System.err.println("Erro ao inicializar o jogo: " + iae.getMessage());
         }
     }
 
@@ -95,10 +99,10 @@ public class Main
                                              int orientacao, Navio navio, Compartimento[][] matriz) {
         if (orientacao == HORIZONTAL) {
             for(int j=coluna; j<(coluna+navio.getTamanho()); j++)
-                matriz[linha][j] = new Compartimento(navio, (j-coluna));
+                matriz[linha][j] = navio.getPartes()[j - coluna];
         } else {
             for(int i=linha; i<(linha+navio.getTamanho()); i++)
-                matriz[i][coluna] = new Compartimento(navio, (i-linha));
+                matriz[i][coluna] = navio.getPartes()[i - linha];
         }
     }
 
@@ -159,5 +163,4 @@ public class Main
         if (jogador2.getScore() > jogador1.getScore()) return jogador2;
         return null;
     }
-
 }
