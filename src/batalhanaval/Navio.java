@@ -13,7 +13,7 @@ package batalhanaval;
  - simbolo: caracter usado para representar o navio quando tabuleiro é exibido no terminal
  - partes: vetor de compartimentos que formam o navio
  ******************************/
-public class Navio {
+public abstract class Navio {
     private String nome;
     private int tamanho;
     private char simbolo;
@@ -24,6 +24,7 @@ public class Navio {
         this.tamanho = tamanho;
         this.simbolo = ' ';
         this.partes = new Compartimento[tamanho];
+        inicializaCompartimentos();
     }
 
     public Navio(int tamanho, char simbolo) {
@@ -31,6 +32,7 @@ public class Navio {
         this.tamanho = tamanho;
         this.simbolo = simbolo;
         this.partes = new Compartimento[tamanho];
+        inicializaCompartimentos();
     }
 
     public Navio() {
@@ -40,6 +42,11 @@ public class Navio {
         this.partes = null;
     }
 
+    private void inicializaCompartimentos() {
+        for (int i = 0; i < tamanho; i++)
+            partes[i] = new Compartimento(this, i);
+    }
+
     public int getTamanho() {
         return this.tamanho;
     }
@@ -47,4 +54,6 @@ public class Navio {
     public char getSimbolo() {
         return this.simbolo;
     }
+
+    public Compartimento[] getPartes() { return this.partes; }
 }

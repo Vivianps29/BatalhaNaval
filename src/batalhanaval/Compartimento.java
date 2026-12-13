@@ -1,7 +1,7 @@
 package batalhanaval;
 
 /****************************
- CompartimentoNavio.java
+ Compartimento.java
  Descriçao: Classe que representa uma das partes de um navio.
  @author Vivian Petrille
  @author Maria Luiza Dias
