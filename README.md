@@ -37,7 +37,7 @@ No IntelliJ:
 - **Clique em uma posição do tabuleiro do computador** para atirar. Logo depois, o computador atira no seu tabuleiro.
 - Posições já jogadas não podem ser repetidas.
 - O placar no topo mostra os acertos de cada jogador e a quantidade de jogadas.
-- Quando as jogadas acabam, uma mensagem mostra o vencedor (ou empate).
+- Quando as jogadas acabam, uma mensagem mostra o vencedor (ou empate) e pergunta se quer jogar novamente ou encerrar o jogo.
 
 ### Navios (cada jogador tem um de cada)
 | Navio | Símbolo | Tamanho (quadrados) |

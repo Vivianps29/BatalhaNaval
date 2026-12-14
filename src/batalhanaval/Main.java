@@ -55,7 +55,7 @@ public class Main
     }
 
     public static void inicializaJogo() {
-        jogador1 = new Jogador("Eu");
+        jogador1 = new Jogador("Você");
         colocaNavioTabuleiro(new Contratorpedeiro(TAMANHO_CONTRATORPEDEIRO, 'C'), jogador1.getTabuleiro());
         colocaNavioTabuleiro(new PortaAviao(TAMANHO_PORTA_AVIAO, 'A'), jogador1.getTabuleiro());
         colocaNavioTabuleiro(new NavioTanque(TAMANHO_NAVIO_TANQUE, 'T'), jogador1.getTabuleiro());

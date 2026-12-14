@@ -18,6 +18,7 @@ public class TelaJogo extends JFrame {
     private PainelTabuleiro pnlTabuleiroJogador;
     private PainelTabuleiro pnlTabuleiroComputador;
     private JLabel lblPlacar;
+    private JLabel lblLegenda;
 
     public TelaJogo() {
         setTitle("Batalha Naval");
@@ -37,8 +38,22 @@ public class TelaJogo extends JFrame {
         lblPlacar = new JLabel("", SwingConstants.CENTER);
         lblPlacar.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
+        lblLegenda = new JLabel("<html><table border='1' cellspacing='0' cellpadding='3' width='250'>"
+                + "<tr><th bgcolor='#DDDDDD' width='60'>Símbolo</th>"
+                + "<th bgcolor='#DDDDDD'>Navio</th>"
+                + "<th bgcolor='#DDDDDD' width='60'>Tamanho</th></tr>"
+                + "<tr><td align='center'>A</td><td>Porta-aviões</td><td align='center'>5</td></tr>"
+                + "<tr><td align='center'>T</td><td>Navio-tanque</td><td align='center'>4</td></tr>"
+                + "<tr><td align='center'>C</td><td>Contratorpedeiro</td><td align='center'>3</td></tr>"
+                + "<tr><td align='center'>S</td><td>Submarino</td><td align='center'>2</td></tr>"
+                + "<tr><td align='center'>~</td><td>Água</td><td align='center'>-</td></tr>"
+                + "</table></html>", SwingConstants.CENTER);
+
+        lblLegenda.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+
         add(lblPlacar, BorderLayout.NORTH);
         add(pnlTabuleiros, BorderLayout.CENTER);
+        add(lblLegenda, BorderLayout.SOUTH);
 
         atualizaPlacar();
         pack();
@@ -77,6 +92,15 @@ public class TelaJogo extends JFrame {
             mensagem = "Empate!";
         else
             mensagem = "Vencedor: " + vencedor.getNickname();
-        JOptionPane.showMessageDialog(this, mensagem);
+
+        String[] opcoes = {"Sim", "Não"};
+        int opcao = JOptionPane.showOptionDialog(this, mensagem + "\nJogar novamente?",
+                "Fim de jogo", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE,
+                null, opcoes, opcoes[0]);
+        if (opcao == 0) {
+            Main.inicializaJogo();
+            dispose();
+            new TelaJogo();
+        }
     }
 }
